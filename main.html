@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <title>Benimle Evlenir Misin?</title>
+    <style>
+        /* Ana Sayfa Stili */
+        #sayfa1 { display: block; text-align: center; background-color: #ffe6e6; height: 100vh; display: flex; flex-direction: column; justify-content: center; align-items: center; }
+        
+        /* İkinci Sayfa Stili (Başlangıçta gizli) */
+        #sayfa2 { display: none; text-align: center; background-color: #ff0000; height: 100vh; display: flex; flex-direction: column; justify-content: center; align-items: center; color: white; }
+        
+        h1 { font-size: 4rem; margin-bottom: 20px; }
+        button { font-size: 1.5rem; padding: 10px 30px; margin: 10px; cursor: pointer; border: none; border-radius: 10px; }
+        #evet { background-color: #4caf50; color: white; }
+        #hayir { background-color: #f44336; color: white; position: absolute; }
+    </style>
+</head>
+<body>
+
+    <div id="sayfa1">
+        <h1>BENİMLE EVLENİR MİSİN? 🤍</h1>
+        <div class="buttons">
+            <button id="evet" onclick="cevapEvet()">EVET</button>
+            <button id="hayir" onclick="kacir(this)">HAYIR</button>
+        </div>
+    </div>
+
+    <div id="sayfa2">
+        <h1>BEN DE SENİ ÇOK SEVİYORUM GÜZELİM! ❤️</h1>
+    </div>
+
+    <script>
+        function cevapEvet() {
+            // Birinciyi gizle, ikinciyi göster
+            document.getElementById('sayfa1').style.display = 'none';
+            document.getElementById('sayfa2').style.display = 'flex';
+        }
+
+        function kacir(btn) {
+            const maxX = window.innerWidth - btn.offsetWidth - 20;
+            const maxY = window.innerHeight - btn.offsetHeight - 20;
+            btn.style.left = (Math.random() * maxX) + "px";
+            btn.style.top = (Math.random() * maxY) + "px";
+        }
+    </script>
+</body>
+</html>
